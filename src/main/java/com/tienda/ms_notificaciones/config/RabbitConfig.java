@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Configuration;
  *
  *   [pedidos360.events] --orden.creada--> notificaciones.orden-creada   (consume OrdenCreadaConsumer)
  *   notificaciones.orden-creada --(rechazo/reintentos agotados)--> [pedidos360.dlx] --> notificaciones.orden-creada.dlq
- *   ms-notificaciones PUBLICA notificacion.enviada (NotificacionPublisher)
+ *   (notificacion.enviada se migro a Kafka: topico pedidos360.transacciones, ver NotificacionPublisher)
  */
 @Configuration
 public class RabbitConfig {
